@@ -1,43 +1,44 @@
 package cl.duoc.inventario.service;
 
-import cl.duoc.inventario.client.ProductoClient;
 import cl.duoc.inventario.model.Inventario;
 import cl.duoc.inventario.repository.InventarioRepository;
-import cl.duoc.inventario.repository.MovimientoStockRepository;
+
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.MockitoAnnotations;
 
 import java.util.Optional;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
-class InventarioServiceTest {
+public class InventarioServiceTest {
 
     @Mock
     private InventarioRepository inventarioRepo;
-    @Mock
-    private MovimientoStockRepository movimientoRepo;
-    @Mock
-    private ProductoClient productoClient;
 
     @InjectMocks
     private InventarioService inventarioService;
 
+    @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+    }
+
     @Test
-    void testConsultarStock_Exito() {
+    public void consultarStock_DebeRetornarStockCorrecto() {
+        Long idProducto = 1L;
         Inventario inv = new Inventario();
-        inv.setIdProducto(1L);
-        inv.setStockProducto(50);
+        inv.setIdProducto(idProducto);
+        inv.setStockProducto(150);
 
-        Mockito.when(inventarioRepo.findByIdProducto(1L)).thenReturn(Optional.of(inv));
+        when(inventarioRepo.findByIdProducto(idProducto)).thenReturn(Optional.of(inv));
 
-        Integer resultado = inventarioService.consultarStock(1L);
+        Integer resultado = inventarioService.consultarStock(idProducto);
 
-        assertThat(resultado).isEqualTo(50);
+        assertEquals(150, resultado);
     }
 }
