@@ -1,0 +1,118 @@
+version: '3.8'
+
+services:
+  mysql_auth:
+    image: mysql:8.0
+    container_name: mysql_auth
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: db_auth
+      MYSQL_USER: auth_user
+      MYSQL_PASSWORD: auth_pass
+    ports:
+      - "3310:3306"
+    volumes:
+      - mysql_auth_data:/var/lib/mysql
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+  mysql_inventario:
+    image: mysql:8.0
+    container_name: mysql_inventario
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: db_inventario
+      MYSQL_USER: inventario_user
+      MYSQL_PASSWORD: inventario_pass
+    ports:
+      - "3311:3306"
+    volumes:
+      - mysql_inventario_data:/var/lib/mysql
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+  mysql_pago:
+    image: mysql:8.0
+    container_name: mysql_pago
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: db_pago
+      MYSQL_USER: pago_user
+      MYSQL_PASSWORD: pago_pass
+    ports:
+      - "3312:3306"
+    volumes:
+      - mysql_pago_data:/var/lib/mysql
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+  
+  mysql_producto:
+    image: mysql:8.0
+    container_name: mysql_producto
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: db_producto
+      MYSQL_USER: producto_user
+      MYSQL_PASSWORD: producto_pass
+    ports:
+      - "3313:3306"
+    volumes:
+      - mysql_producto_data:/var/lib/mysql
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+  mysql_usuario:
+    image: mysql:8.0
+    container_name: mysql_usuario
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: db_usuario
+      MYSQL_USER: usuario_user
+      MYSQL_PASSWORD: usuario_pass
+    ports:
+      - "3314:3306"
+    volumes:
+      - mysql_usuario_data:/var/lib/mysql
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+  mysql_venta:
+    image: mysql:8.0
+    container_name: mysql_venta
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: db_venta
+      MYSQL_USER: venta_user
+      MYSQL_PASSWORD: venta_pass
+    ports:
+      - "3315:3306"
+    volumes:
+      - mysql_venta_data:/var/lib/mysql
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+volumes:
+  mysql_auth_data:
+  mysql_inventario_data:
+  mysql_pago_data:
+  mysql_producto_data:
+  mysql_usuario_data:
+  mysql_venta_data:

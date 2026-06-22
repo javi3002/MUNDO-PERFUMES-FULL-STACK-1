@@ -1,0 +1,31 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: inventario-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3311/db_inventario
+    username: inventario_user
+    password: inventario_pass
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+app:
+  auth:
+    url: http://localhost:8081/api/v1/auth/validate
+
+  producto:
+    url: http://localhost:8083/api/v1/productos
+
+logging:
+  file:
+    name: logs/mi-microservicio.log
