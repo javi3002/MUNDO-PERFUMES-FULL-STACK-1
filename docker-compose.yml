@@ -17,7 +17,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 128M
+          memory: 512M
 
   mysql_inventario:
     image: mysql:8.0
@@ -35,7 +35,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 128M
+          memory: 512M
 
   mysql_pago:
     image: mysql:8.0
@@ -53,7 +53,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 128M
+          memory: 512M
   
   mysql_producto:
     image: mysql:8.0
@@ -71,7 +71,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 128M
+          memory: 512M
 
   mysql_usuario:
     image: mysql:8.0
@@ -89,7 +89,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 128M
+          memory: 512M
 
   mysql_venta:
     image: mysql:8.0
@@ -107,7 +107,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 128M
+          memory: 512M
 
 volumes:
   mysql_auth_data:
